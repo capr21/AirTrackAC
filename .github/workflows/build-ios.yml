@@ -6,7 +6,11 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-15]
     steps:
       - uses: actions/checkout@v4
 
@@ -35,5 +39,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AirTrack-ipa
+          name: AirTrack-ipa-${{ matrix.os }}
           path: ios/AirTrack.ipa
